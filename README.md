@@ -26,7 +26,9 @@ The visual presentation and operation is based on similar programs that were dev
   - _FPGA_ boards with the _goa'uld_ config device (ID `48h` in the expanded I/O ports) are shown by name, from the core version in I/O port `2Fh`: `MSXnano` (Tang Nano 20K, version `1X`-`2X`), `MSXimus` (Tang Console 60K/138K, `3X`-`9X`) and `MSXimus Z` (Zynq, `A0` and up). The 60K and 138K cores give the same version: the 60K core (since 3.7.2) is told apart by its I/O ports `20h`-`27h` (last gamepad report), which read `FFh` on the 138K. With an older core it is shown as just `MSXimus`.
 - **CPU Type:** detection is performed by checking how specific opcodes behave for each CPU. `Z80`, `R800`, `Z280` (experimental) and `Z380` are detected. For `Z80` it also detects if it's `NMOS` or `CMOS`.
 - **CPU Speed / Mem Speed:** result of the selected test (see [Speed tests](#speed-tests)).
-- **VDP Type:** video chip detection (_TMS9918, V9938, V9958_). Output frequency is also shown (_NTSC/PAL_).
+- **VDP Type:** video chip detection (_TMS9918, V9938, V9958, V9968_). Output frequency is also shown (_NTSC/PAL_).
+  - The _V9968_ (HRA!) is shown when its VDP ID is `3` (its native mode). An unknown VDP ID is shown as `Unknown#n`, with the ID number.
+  - A _V9990_ (_GFX9000_, also inside the _MSXimus Z_) is shown next to the main VDP, as `V9958+V9990 (NTSC)`: the frequency doesn't fit next to it, so only _NTSC/PAL_ is shown (the debug mode shows the frequency too). It is found by writing and reading back its register `R#15` (back drop color) through I/O ports `64h`/`63h`, which is then restored.
 
 ## Speed tests
 
